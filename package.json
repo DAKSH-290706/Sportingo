@@ -1,0 +1,15 @@
+{
+  "name": "sportingo",
+  "version": "2.0.0",
+  "description": "Sportingo — Full-Stack Sports E-Commerce & Bangalore Sports Facility Booking Platform",
+  "main": "website/index.html",
+  "scripts": {
+    "start": "concurrently --kill-others-on-fail \"npm --prefix server start\" \"npx serve -l 3000 website\" \"node openChrome.js\"",
+    "server": "npm --prefix server start",
+    "website": "npx serve -l 3000 website",
+    "open": "node openChrome.js"
+  },
+  "devDependencies": {
+    "concurrently": "^8.2.2"
+  }
+}

@@ -1,0 +1,761 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sportingo — ALL SPORTS. ONE HOME.</title>
+  
+  <!-- Google Fonts: Poppins & Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Poppins:wght@500;600;700;800;900&display=swap" rel="stylesheet">
+  
+  <!-- FontAwesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  
+  <!-- Custom Stylesheet -->
+  <link rel="stylesheet" href="website/styles.css">
+</head>
+<body>
+
+  <!-- 6. OPENING / SPLASH SCREEN -->
+  <div id="splashScreen" class="splash-screen">
+    <div class="splash-backdrop"></div>
+    <div class="splash-content">
+      <div class="logo-box">
+        <span class="logo-icon">S</span>
+      </div>
+      <h1 class="logo-text">SPORT<span class="highlight">INGO</span></h1>
+      <p class="tagline-main">ALL SPORTS. ONE HOME.</p>
+      <p class="tagline-sub">GEAR UP &nbsp;|&nbsp; PLAY &nbsp;|&nbsp; EXPLORE &nbsp;|&nbsp; BELONG</p>
+      <p class="tagline-quote">More Than Gear. A Sportier You.</p>
+      
+      <div class="loading-bar">
+        <div class="loading-progress"></div>
+      </div>
+      <p class="loading-label">LOADING YOUR GAME...</p>
+    </div>
+  </div>
+
+  <!-- 8.1 NAVBAR -->
+  <header class="navbar">
+    <div class="container nav-container">
+      
+      <!-- Brand Logo -->
+      <a href="#" class="brand-logo" onclick="switchView('home')">
+        <div class="logo-square">S</div>
+        <div class="brand-titles">
+          <span class="brand-name">SPORT<span class="highlight">INGO</span></span>
+          <span class="brand-tag">ALL SPORTS. ONE HOME.</span>
+        </div>
+      </a>
+
+      <!-- Desktop Nav Links -->
+      <nav class="nav-links">
+        <a href="#home" class="nav-item active" onclick="switchView('home')">Home</a>
+        <a href="#shop" class="nav-item" onclick="switchView('shop')">Shop</a>
+        <a href="#sports" class="nav-item" onclick="switchView('shop')">Sports</a>
+        <a href="#deals" class="nav-item" onclick="filterDeals()">Deals</a>
+        <a href="#venues" class="nav-item btn-venue" onclick="switchView('venues')">
+          <i class="fa-regular fa-calendar-days"></i> Book a Venue
+        </a>
+      </nav>
+
+      <!-- Right Search & Action Icons -->
+      <div class="nav-actions">
+        <!-- Backend REST API Status Indicator -->
+        <div id="apiStatusPill" class="api-status-pill checking" onclick="showApiEndpointsModal()" title="Click to view Backend REST API Endpoints">
+          <span class="status-indicator-dot"></span>
+          <span id="apiStatusLabel">API: Connecting...</span>
+        </div>
+
+        <div class="search-box">
+          <i class="fa-solid fa-magnifying-glass search-icon"></i>
+          <input type="text" id="searchInput" placeholder="Search gear, turfs..." onkeyup="handleGlobalSearch(event)">
+        </div>
+
+        <button class="action-btn" title="Wishlist" onclick="switchView('wishlist')">
+          <i class="fa-regular fa-heart"></i>
+          <span id="wishlistBadge" class="badge">0</span>
+        </button>
+
+        <button class="action-btn" title="Cart" onclick="toggleCartDrawer()">
+          <i class="fa-solid fa-bag-shopping"></i>
+          <span id="cartBadge" class="badge">0</span>
+        </button>
+
+        <div class="user-menu-container">
+          <button id="userMenuBtn" class="user-btn" onclick="toggleUserDropdown()">
+            <i class="fa-solid fa-user"></i>
+            <span id="userNameLabel">Account</span>
+          </button>
+          
+          <div id="userDropdown" class="user-dropdown">
+            <div class="dropdown-header">
+              <p id="dropdownName" class="user-name">Guest User</p>
+              <p id="dropdownRole" class="user-role">CUSTOMER</p>
+            </div>
+            <div class="dropdown-menu">
+              <a href="#orders" onclick="switchView('orders')"><i class="fa-solid fa-box"></i> My Orders</a>
+              <a href="#bookings" onclick="switchView('bookings')"><i class="fa-solid fa-calendar-check"></i> My Bookings</a>
+              <a href="#owner" id="ownerLink" style="display:none;" onclick="switchView('owner')"><i class="fa-solid fa-chart-line"></i> Owner Panel</a>
+              <a href="#admin" id="adminLink" style="display:none;" onclick="switchView('admin')"><i class="fa-solid fa-shield-halved"></i> Admin Control</a>
+              <button id="authActionBtn" onclick="handleAuthAction()"><i class="fa-solid fa-right-from-bracket"></i> Log In</button>
+            </div>
+          </div>
+        </div>
+
+        <button class="hamburger-btn" onclick="toggleMobileMenu()">
+          <i class="fa-solid fa-bars"></i>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- MAIN VIEWS CONTAINER -->
+  <main id="mainContainer">
+
+    <!-- VIEW 1: HOME PAGE -->
+    <section id="viewHome" class="view-section">
+      
+      <!-- 8.2 HERO BANNER -->
+      <div class="hero-banner">
+        <div class="hero-overlay"></div>
+        <div class="container hero-content">
+          <span class="hero-pill"><i class="fa-solid fa-wand-magic-sparkles"></i> ALL SPORTS. ONE HOME.</span>
+          <h1 class="hero-title">
+            SPORTS START HERE.<br>
+            <span class="highlight">GEAR UP. PLAY MORE.</span>
+          </h1>
+          <p class="hero-desc">
+            Everything you need to play your best game. From beginners to champions — find the gear that matches your game and book floodlit sports turfs in Bangalore.
+          </p>
+
+          <div class="hero-ctas">
+            <button class="btn btn-neon" onclick="openGearWizard()">
+              FIND YOUR GEAR <i class="fa-solid fa-arrow-right"></i>
+            </button>
+            <button class="btn btn-outline" onclick="switchView('venues')">
+              BOOK A VENUE
+            </button>
+          </div>
+
+          <div class="hero-trust">
+            <span><i class="fa-solid fa-truck-fast"></i> FREE SHIPPING</span>
+            <span><i class="fa-solid fa-rotate-left"></i> EASY RETURNS</span>
+            <span><i class="fa-solid fa-shield-halved"></i> SECURE PAYMENTS</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- 8.3 SHOP BY SPORT -->
+      <div class="container section-padding">
+        <div class="section-header">
+          <div>
+            <h2 class="section-title">SHOP BY SPORT</h2>
+            <p class="section-subtitle">Gear up for the game you love.</p>
+          </div>
+          <button class="btn-link" onclick="switchView('shop')">View All <i class="fa-solid fa-chevron-right"></i></button>
+        </div>
+
+        <div class="sports-grid" id="sportsCategoryGrid"></div>
+      </div>
+
+      <!-- 8.4 TRENDING PRODUCTS -->
+      <div class="container section-padding">
+        <div class="section-header">
+          <div>
+            <span class="badge-orange">HOT OFFERS</span>
+            <h2 class="section-title">TRENDING SPORTS GEAR</h2>
+          </div>
+          <button class="btn-link" onclick="switchView('shop')">Explore Shop <i class="fa-solid fa-chevron-right"></i></button>
+        </div>
+
+        <div class="product-grid" id="trendingProductsGrid"></div>
+      </div>
+
+      <!-- VENUE PROMO BANNER -->
+      <div class="container section-padding">
+        <div class="venue-promo-card">
+          <div class="promo-text">
+            <span class="promo-tag">BANGALORE VENUES</span>
+            <h2>DISCOVER & BOOK <span class="highlight">BANGALORE TURFS</span></h2>
+            <p>Book football turfs, indoor badminton courts, cricket nets & tennis courts across Indiranagar, Koramangala, HSR Layout, Whitefield, Jayanagar, and JP Nagar with instant slot confirmation.</p>
+            <button class="btn btn-neon mt-4" onclick="switchView('venues')">BOOK A BANGALORE VENUE NOW <i class="fa-solid fa-arrow-right"></i></button>
+          </div>
+          <div class="promo-img">
+            <img src="https://images.unsplash.com/photo-1529900748604-07564a03e7a6?w=800" alt="Turf venue">
+          </div>
+        </div>
+      </div>
+
+      <!-- 8.5 WHY CHOOSE SPORTINGO -->
+      <div class="container section-padding">
+        <div class="text-center mb-8">
+          <h2 class="section-title">WHY CHOOSE SPORTINGO?</h2>
+          <p class="section-subtitle">Built for athletes, teams, and sports enthusiasts.</p>
+        </div>
+
+        <div class="features-grid">
+          <div class="feature-card">
+            <div class="feature-icon">🏆</div>
+            <h3>Quality Gear</h3>
+            <p>Shop reliable, high-quality equipment from trusted global sports brands.</p>
+          </div>
+
+          <div class="feature-card">
+            <div class="feature-icon">💰</div>
+            <h3>Best Value</h3>
+            <p>Get competitive prices, exclusive deals, and great value on your gear.</p>
+          </div>
+
+          <div class="feature-card">
+            <div class="feature-icon">⚡</div>
+            <h3>Fast Delivery</h3>
+            <p>Get your sports essentials delivered quickly and safely to your doorstep.</p>
+          </div>
+
+          <div class="feature-card">
+            <div class="feature-icon">🔒</div>
+            <h3>Secure Shopping</h3>
+            <p>Enjoy safe payments and a simple, secure checkout experience.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- 8.6 SPORTS BRANDS -->
+      <div class="container section-padding">
+        <div class="text-center mb-6">
+          <h2 class="section-title">OFFICIAL SPORTS BRANDS</h2>
+          <p class="section-subtitle">Authentic products directly from world class manufacturers</p>
+        </div>
+
+        <div class="brands-grid" id="brandsGrid"></div>
+      </div>
+    </section>
+
+    <!-- VIEW 2: SHOP CATALOG -->
+    <section id="viewShop" class="view-section">
+      <div class="container section-padding">
+        <div class="catalog-header">
+          <div>
+            <h1 class="page-title">SPORTS GEAR <span class="highlight-dark">CATALOG</span></h1>
+            <p class="page-subtitle" id="shopResultsCount">Showing all sports gear & equipment</p>
+          </div>
+
+          <div class="sort-box">
+            <label>Sort By:</label>
+            <select id="sortSelect" onchange="renderShopCatalog()">
+              <option value="newest">Newest</option>
+              <option value="price_asc">Price: Low to High</option>
+              <option value="price_desc">Price: High to Low</option>
+              <option value="rating">Popularity & Rating</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="catalog-layout">
+          <!-- Sidebar Filters -->
+          <aside class="filter-sidebar">
+            <div class="filter-header">
+              <h3><i class="fa-solid fa-sliders"></i> Filters</h3>
+              <button class="btn-reset" onclick="resetShopFilters()">Reset</button>
+            </div>
+
+            <div class="filter-group">
+              <label>Sport Type</label>
+              <select id="filterSport" onchange="renderShopCatalog()">
+                <option value="ALL">All Sports</option>
+                <option value="Football">Football</option>
+                <option value="Cricket">Cricket</option>
+                <option value="Badminton">Badminton</option>
+                <option value="Tennis">Tennis</option>
+                <option value="Fitness">Fitness</option>
+                <option value="Running">Running</option>
+                <option value="Swimming">Swimming</option>
+              </select>
+            </div>
+
+            <div class="filter-group">
+              <label>Brand</label>
+              <select id="filterBrand" onchange="renderShopCatalog()">
+                <option value="ALL">All Brands</option>
+                <option value="Nike">Nike</option>
+                <option value="Adidas">Adidas</option>
+                <option value="Puma">Puma</option>
+                <option value="Kookaburra">Kookaburra</option>
+                <option value="Li-Ning">Li-Ning</option>
+                <option value="Speedo">Speedo</option>
+                <option value="NIVIA">NIVIA</option>
+              </select>
+            </div>
+          </aside>
+
+          <!-- Catalog Grid -->
+          <div class="catalog-main">
+            <div class="product-grid" id="shopCatalogGrid"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW 3: BANGALORE SPORTS VENUES ONLY -->
+    <section id="viewVenues" class="view-section">
+      <div class="container section-padding">
+        <div class="venue-hero">
+          <span class="venue-tag">BANGALORE VENUES</span>
+          <h1>BOOK SPORTS TURFS & COURTS IN <span class="highlight">BANGALORE</span></h1>
+          <p>Reserve floodlit 7-a-side football turfs, indoor BWF badminton courts, box cricket nets & tennis courts across Bangalore.</p>
+        </div>
+
+        <div class="venue-filters">
+          <div class="filter-item">
+            <i class="fa-solid fa-location-dot"></i>
+            <select id="venueCityFilter" disabled>
+              <option value="Bangalore" selected>Bangalore (Bengaluru)</option>
+            </select>
+          </div>
+
+          <div class="filter-item">
+            <i class="fa-solid fa-trophy"></i>
+            <select id="venueSportFilter" onchange="renderVenues()">
+              <option value="ALL">All Sports</option>
+              <option value="Football">Football</option>
+              <option value="Cricket">Cricket</option>
+              <option value="Badminton">Badminton</option>
+              <option value="Basketball">Basketball</option>
+              <option value="Tennis">Tennis</option>
+              <option value="Swimming">Swimming</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="venue-grid" id="venuesGrid"></div>
+      </div>
+    </section>
+
+    <!-- VIEW 4: MY ORDERS & MY BOOKINGS -->
+    <section id="viewOrders" class="view-section">
+      <div class="container section-padding">
+        <h1 class="page-title">MY ORDERS & <span class="highlight-dark">TRACKING</span></h1>
+        <div id="myOrdersList" class="orders-list"></div>
+      </div>
+    </section>
+
+    <section id="viewBookings" class="view-section">
+      <div class="container section-padding">
+        <h1 class="page-title">MY BANGALORE VENUE <span class="highlight-dark">BOOKINGS</span></h1>
+        <div id="myBookingsList" class="bookings-list"></div>
+      </div>
+    </section>
+
+    <!-- VIEW 5: WISHLIST -->
+    <section id="viewWishlist" class="view-section">
+      <div class="container section-padding">
+        <h1 class="page-title">MY SAVED <span class="highlight-dark">WISHLIST</span></h1>
+        <div class="product-grid" id="wishlistGrid"></div>
+      </div>
+    </section>
+
+    <!-- VIEW 6: OWNER DASHBOARD -->
+    <section id="viewOwner" class="view-section">
+      <div class="container section-padding">
+        <div class="dashboard-header">
+          <h1>BANGALORE VENUE OWNER DASHBOARD</h1>
+          <button class="btn btn-dark" onclick="alert('Feature available in Owner Panel')"><i class="fa-solid fa-plus"></i> ADD VENUE</button>
+        </div>
+        <div class="metrics-row">
+          <div class="metric-card">
+            <span>Bangalore Venues</span>
+            <h2>6</h2>
+          </div>
+          <div class="metric-card">
+            <span>Bookings Received</span>
+            <h2>14</h2>
+          </div>
+          <div class="metric-card">
+            <span>Total Revenue</span>
+            <h2>₹18,500</h2>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW 7: ADMIN DASHBOARD -->
+    <section id="viewAdmin" class="view-section">
+      <div class="container section-padding">
+        <h1 class="page-title">SUPER ADMIN CONTROL PANEL</h1>
+        <div class="metrics-row">
+          <div class="metric-card">
+            <span>Total Revenue</span>
+            <h2>₹1,42,800</h2>
+          </div>
+          <div class="metric-card">
+            <span>Users Count</span>
+            <h2>128</h2>
+          </div>
+          <div class="metric-card">
+            <span>Orders Placed</span>
+            <h2>42</h2>
+          </div>
+          <div class="metric-card">
+            <span>Bangalore Turf Bookings</span>
+            <h2>35</h2>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW 8: AUTHENTICATION PAGE (Login & Register) -->
+    <section id="viewAuth" class="view-section active">
+      <div class="container section-padding flex-center">
+        <div class="auth-card">
+          <div class="auth-header">
+            <div class="logo-square">S</div>
+            <h2>WELCOME TO <span class="highlight">SPORTINGO</span></h2>
+            <p class="auth-subtitle">ALL SPORTS. ONE HOME.</p>
+            <p class="auth-instruction">Sign in or select a demo account to enter, or explore directly as a guest.</p>
+          </div>
+
+          <!-- Auth Tabs -->
+          <div class="auth-tabs">
+            <button class="auth-tab-btn active" id="tabBtnLogin" onclick="switchAuthTab('login')">Sign In</button>
+            <button class="auth-tab-btn" id="tabBtnRegister" onclick="switchAuthTab('register')">Create Account</button>
+            <button class="auth-tab-btn" id="tabBtnDemo" onclick="switchAuthTab('demo')">⚡ Quick Demo</button>
+          </div>
+
+          <!-- 1. LOGIN FORM -->
+          <form id="loginForm" onsubmit="handleLoginSubmit(event)" class="auth-form active">
+            <div id="loginAlert" class="auth-alert" style="display:none;"></div>
+            
+            <div class="form-group">
+              <label><i class="fa-regular fa-envelope"></i> Email Address</label>
+              <input type="email" id="loginEmail" placeholder="e.g. user@sportingo.com" required value="user@sportingo.com">
+            </div>
+
+            <div class="form-group">
+              <div class="flex-between mb-1">
+                <label><i class="fa-solid fa-lock"></i> Password</label>
+                <a href="#" class="forgot-link" onclick="handleForgotPassword(event)">Forgot?</a>
+              </div>
+              <div class="password-input-wrapper">
+                <input type="password" id="loginPassword" placeholder="••••••••" required value="password123">
+                <button type="button" class="toggle-pass-btn" onclick="togglePasswordVisibility('loginPassword', this)">
+                  <i class="fa-regular fa-eye"></i>
+                </button>
+              </div>
+            </div>
+
+            <button type="submit" class="btn btn-neon w-full mt-2">
+              SIGN IN & CONTINUE TO HOME <i class="fa-solid fa-arrow-right"></i>
+            </button>
+
+            <div class="continue-guest-box">
+              <button type="button" class="btn-guest-link" onclick="continueToHome()">
+                Skip Login & Continue to Home <i class="fa-solid fa-arrow-right"></i>
+              </button>
+            </div>
+          </form>
+
+          <!-- 2. REGISTER FORM -->
+          <form id="registerForm" onsubmit="handleRegisterSubmit(event)" class="auth-form" style="display:none;">
+            <div id="registerAlert" class="auth-alert" style="display:none;"></div>
+
+            <div class="form-group">
+              <label><i class="fa-regular fa-user"></i> Full Name</label>
+              <input type="text" id="regName" placeholder="e.g. Rahul Sharma" required>
+            </div>
+
+            <div class="form-group">
+              <label><i class="fa-regular fa-envelope"></i> Email Address</label>
+              <input type="email" id="regEmail" placeholder="e.g. rahul@example.com" required>
+            </div>
+
+            <div class="form-group">
+              <label><i class="fa-solid fa-phone"></i> Phone Number</label>
+              <input type="tel" id="regPhone" placeholder="+91 9876543210" required>
+            </div>
+
+            <div class="form-group">
+              <label><i class="fa-solid fa-user-gear"></i> Select Account Type / Role</label>
+              <div class="role-selector">
+                <label class="role-chip active" onclick="selectRoleChip(this)">
+                  <input type="radio" name="regRole" value="CUSTOMER" checked> Customer
+                </label>
+                <label class="role-chip" onclick="selectRoleChip(this)">
+                  <input type="radio" name="regRole" value="FACILITY_OWNER"> Turf Owner
+                </label>
+                <label class="role-chip" onclick="selectRoleChip(this)">
+                  <input type="radio" name="regRole" value="ADMIN"> Admin
+                </label>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label><i class="fa-solid fa-lock"></i> Password</label>
+              <div class="password-input-wrapper">
+                <input type="password" id="regPassword" placeholder="••••••••" required minlength="6">
+                <button type="button" class="toggle-pass-btn" onclick="togglePasswordVisibility('regPassword', this)">
+                  <i class="fa-regular fa-eye"></i>
+                </button>
+              </div>
+            </div>
+
+            <button type="submit" class="btn btn-neon w-full mt-2">
+              CREATE ACCOUNT & CONTINUE TO HOME <i class="fa-solid fa-user-plus"></i>
+            </button>
+
+            <div class="continue-guest-box">
+              <button type="button" class="btn-guest-link" onclick="continueToHome()">
+                Skip Login & Continue to Home <i class="fa-solid fa-arrow-right"></i>
+              </button>
+            </div>
+          </form>
+
+          <!-- 3. DEMO QUICK LOGIN TAB -->
+          <div id="demoAuthTab" class="auth-form" style="display:none;">
+            <p class="demo-subtitle">Instant 1-Click Login — Select an account to enter directly:</p>
+            
+            <div class="demo-account-cards">
+              <button type="button" class="demo-card" onclick="quickDemoLogin('CUSTOMER')">
+                <div class="demo-icon customer-icon"><i class="fa-solid fa-user"></i></div>
+                <div class="demo-details">
+                  <h4>Customer Account (Enter Home)</h4>
+                  <p>user@sportingo.com • Password: password123</p>
+                </div>
+                <span class="btn-sm btn-neon">LOG IN & GO</span>
+              </button>
+
+              <button type="button" class="demo-card" onclick="quickDemoLogin('FACILITY_OWNER')">
+                <div class="demo-icon owner-icon"><i class="fa-solid fa-building-flag"></i></div>
+                <div class="demo-details">
+                  <h4>Bangalore Turf Owner (Enter Panel)</h4>
+                  <p>owner@sportingo.com • Password: owner123</p>
+                </div>
+                <span class="btn-sm btn-neon">LOG IN & GO</span>
+              </button>
+
+              <button type="button" class="demo-card" onclick="quickDemoLogin('ADMIN')">
+                <div class="demo-icon admin-icon"><i class="fa-solid fa-shield-halved"></i></div>
+                <div class="demo-details">
+                  <h4>Super Admin (Enter Control)</h4>
+                  <p>admin@sportingo.com • Password: admin123</p>
+                </div>
+                <span class="btn-sm btn-neon">LOG IN & GO</span>
+              </button>
+            </div>
+
+            <div class="continue-guest-box">
+              <button type="button" class="btn-guest-link" onclick="continueToHome()">
+                Explore as Guest (No Login Required) <i class="fa-solid fa-arrow-right"></i>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- MODAL: FIND YOUR GEAR WIZARD -->
+  <div id="gearWizardModal" class="modal-backdrop">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h2><i class="fa-solid fa-wand-magic-sparkles"></i> FIND YOUR GEAR AI WIZARD</h2>
+        <button class="btn-close" onclick="closeGearWizard()">&times;</button>
+      </div>
+
+      <div class="modal-body">
+        <div id="wizardStep1">
+          <h3>Step 1: Choose Your Sport</h3>
+          <div class="wizard-grid" id="wizardSportsOptions"></div>
+          <button class="btn btn-neon w-full mt-4" onclick="wizardNextStep(2)">Next: Skill Level <i class="fa-solid fa-chevron-right"></i></button>
+        </div>
+
+        <div id="wizardStep2" style="display:none;">
+          <h3>Step 2: What is your playing level?</h3>
+          <div class="wizard-options">
+            <button class="wizard-opt-btn active" onclick="setWizardSkill('Beginner')">Beginner — Just Starting</button>
+            <button class="wizard-opt-btn" onclick="setWizardSkill('Intermediate')">Intermediate — Regular Player</button>
+            <button class="wizard-opt-btn" onclick="setWizardSkill('Professional')">Professional — Elite Competitor</button>
+          </div>
+          <div class="flex-between mt-4">
+            <button class="btn btn-outline-dark" onclick="wizardNextStep(1)">Back</button>
+            <button class="btn btn-neon" onclick="wizardNextStep(3)">Next: Budget <i class="fa-solid fa-chevron-right"></i></button>
+          </div>
+        </div>
+
+        <div id="wizardStep3" style="display:none;">
+          <h3>Step 3: Select Budget Range</h3>
+          <div class="wizard-options">
+            <button class="wizard-opt-btn active" onclick="setWizardBudget(0, 3000)">Under ₹3,000</button>
+            <button class="wizard-opt-btn" onclick="setWizardBudget(3000, 8000)">₹3,000 – ₹8,000</button>
+            <button class="wizard-opt-btn" onclick="setWizardBudget(8000, 25000)">₹8,000+</button>
+          </div>
+          <div class="flex-between mt-4">
+            <button class="btn btn-outline-dark" onclick="wizardNextStep(2)">Back</button>
+            <button class="btn btn-neon" onclick="generateWizardRecommendations()">GET RECOMMENDATIONS <i class="fa-solid fa-sparkles"></i></button>
+          </div>
+        </div>
+
+        <div id="wizardResults" style="display:none;">
+          <h3>Recommended Gear Results</h3>
+          <div class="product-grid mt-4" id="wizardResultsGrid"></div>
+          <button class="btn btn-dark w-full mt-4" onclick="closeGearWizard()">Close Selector</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: VENUE BOOKING SLOT MATRIX -->
+  <div id="bookingModal" class="modal-backdrop">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h2 id="bookingVenueTitle">Reserve Bangalore Venue Slot</h2>
+        <button class="btn-close" onclick="closeBookingModal()">&times;</button>
+      </div>
+
+      <div class="modal-body">
+        <form id="bookingForm" onsubmit="confirmVenueBooking(event)">
+          <div class="form-group">
+            <label>Select Date</label>
+            <input type="date" id="bookDate" required>
+          </div>
+
+          <div class="form-group">
+            <label>Select Time Slot</label>
+            <div class="slot-grid" id="slotGrid"></div>
+          </div>
+
+          <div class="form-group">
+            <label>Player Name</label>
+            <input type="text" id="bookPlayerName" required value="Rahul Athlete">
+          </div>
+
+          <div class="form-group">
+            <label>Phone Number</label>
+            <input type="tel" id="bookPlayerPhone" required value="+91 9876543210">
+          </div>
+
+          <div class="flex-between border-top pt-4">
+            <div>
+              <span class="label-sm">Total Price:</span>
+              <h3 id="bookingTotalPrice">₹1,500</h3>
+            </div>
+            <button type="submit" class="btn btn-neon">CONFIRM & BOOK BANGALORE TURF</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: AUTHENTICATION DIALOG (SIGN IN / REGISTER / QUICK DEMO) -->
+  <div id="authModal" class="modal-backdrop">
+    <div class="modal-box auth-modal-box">
+      <div class="modal-header">
+        <h2><span class="highlight">SPORTINGO</span> AUTHENTICATION</h2>
+        <button class="btn-close" onclick="closeAuthModal()">&times;</button>
+      </div>
+      <div class="modal-body" id="authModalBody">
+        <!-- Dynamic Auth Tabs & Form copy rendered by JS -->
+      </div>
+    </div>
+  </div>
+
+  <!-- CART DRAWER -->
+  <div id="cartDrawer" class="cart-drawer">
+    <div class="drawer-header">
+      <h2>SHOPPING CART (<span id="cartDrawerCount">0</span>)</h2>
+      <button class="btn-close" onclick="toggleCartDrawer()">&times;</button>
+    </div>
+
+    <div class="drawer-body" id="cartDrawerItems"></div>
+
+    <div class="drawer-footer">
+      <div class="flex-between mb-2">
+        <span>Subtotal</span>
+        <strong id="cartSubtotal">₹0</strong>
+      </div>
+      <div class="flex-between mb-2 text-sm text-green">
+        <span>Delivery</span>
+        <strong id="cartDelivery">FREE</strong>
+      </div>
+      <div class="flex-between mb-4 font-bold text-lg">
+        <span>Total Amount</span>
+        <strong id="cartTotal">₹0</strong>
+      </div>
+      <button class="btn btn-neon w-full" onclick="checkoutCart()">PROCEED TO CHECKOUT <i class="fa-solid fa-arrow-right"></i></button>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="container footer-badges">
+      <div class="badge-item">
+        <i class="fa-solid fa-truck-fast"></i>
+        <div>
+          <h4>FREE SHIPPING</h4>
+          <p>On all orders above ₹1,500</p>
+        </div>
+      </div>
+      <div class="badge-item">
+        <i class="fa-solid fa-rotate-left"></i>
+        <div>
+          <h4>EASY RETURNS</h4>
+          <p>14-day hassle free returns</p>
+        </div>
+      </div>
+      <div class="badge-item">
+        <i class="fa-solid fa-shield-halved"></i>
+        <div>
+          <h4>SECURE PAYMENTS</h4>
+          <p>256-bit encrypted checkout</p>
+        </div>
+      </div>
+      <div class="badge-item">
+        <i class="fa-solid fa-award"></i>
+        <div>
+          <h4>100% GENUINE</h4>
+          <p>Direct from official brands</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="container footer-links">
+      <div class="footer-col brand-col">
+        <span class="brand-name">SPORT<span class="highlight">INGO</span></span>
+        <p>Sportingo is India’s premier sports e-commerce & facility booking platform. ALL SPORTS. ONE HOME.</p>
+        <p><i class="fa-solid fa-location-dot"></i> Indiranagar, Bangalore, KA 560038</p>
+      </div>
+
+      <div class="footer-col">
+        <h4>Shop Sports</h4>
+        <a href="#shop" onclick="switchView('shop')">Football Gear</a>
+        <a href="#shop" onclick="switchView('shop')">Cricket Bats & Pads</a>
+        <a href="#shop" onclick="switchView('shop')">Badminton Rackets</a>
+        <a href="#shop" onclick="switchView('shop')">Running Shoes</a>
+      </div>
+
+      <div class="footer-col">
+        <h4>Bangalore Venues</h4>
+        <a href="#venues" onclick="switchView('venues')">Indiranagar Football Turf</a>
+        <a href="#venues" onclick="switchView('venues')">Koramangala Badminton</a>
+        <a href="#venues" onclick="switchView('venues')">HSR Basketball Court</a>
+        <a href="#venues" onclick="switchView('venues')">Whitefield Box Cricket</a>
+      </div>
+
+      <div class="footer-col">
+        <h4>Account</h4>
+        <a href="#orders" onclick="switchView('orders')">My Orders</a>
+        <a href="#bookings" onclick="switchView('bookings')">My Bookings</a>
+        <a href="#wishlist" onclick="switchView('wishlist')">Wishlist</a>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <p>© 2026 Sportingo Inc. All rights reserved. ALL SPORTS. ONE HOME.</p>
+    </div>
+  </footer>
+
+  <script src="website/app.js"></script>
+</body>
+</html>
